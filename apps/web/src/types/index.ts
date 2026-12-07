@@ -5,8 +5,8 @@ export interface User {
 
 export interface Child {
   id: string
-  nombre: string
-  apellido: string
-  edad?: number
+  firstName: string
+  lastName: string
+  age?: number
 }
 

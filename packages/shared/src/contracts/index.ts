@@ -32,9 +32,9 @@ export const authResponseSchema = z.object({
 // ── Children ─────────────────────────────────────────────────────────────────
 
 export const createChildSchema = z.object({
-  nombre: z.string().trim().min(1).max(100),
-  apellido: z.string().trim().max(100).optional(),
-  edad: z.number().int().min(3).max(18).optional(),
+  firstName: z.string().trim().min(1).max(100),
+  lastName: z.string().trim().max(100).optional(),
+  age: z.number().int().min(3).max(18).optional(),
 })
 
 export const updateChildSchema = createChildSchema
