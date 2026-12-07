@@ -1,7 +1,8 @@
 import { create } from 'zustand'
 import type { Child } from '@/types'
 
-const STORAGE_KEY = 'dislexia-children:v1'
+/** v1 (Spanish field names) was never released, so it has no migration. */
+const STORAGE_KEY = 'dislexia-children:v2'
 
 interface ChildrenState {
   byUser: Record<string, Child[]>

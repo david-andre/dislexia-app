@@ -148,7 +148,7 @@ export default function Profile() {
   const selectedChild = useAuthStore((s) => s.selectedChild)
   const childId = selectedChild?.id ?? 'default'
   const childName = selectedChild
-    ? `${selectedChild.nombre} ${selectedChild.apellido}`.trim()
+    ? `${selectedChild.firstName} ${selectedChild.lastName}`.trim()
     : 'Perfil general'
 
   const g1 = useGame1ProgressStore(useShallow((s) => s.byChild[childId] ?? {}))

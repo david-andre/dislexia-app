@@ -27,7 +27,7 @@ describe('useGame4', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     useAuthStore.setState({
-      selectedChild: { id: 'child-1', nombre: 'Test', apellido: 'Niño' },
+      selectedChild: { id: 'child-1', firstName: 'Test', lastName: 'Niño' },
     })
     useGame4ProgressStore.setState({ byChild: {} })
   })
