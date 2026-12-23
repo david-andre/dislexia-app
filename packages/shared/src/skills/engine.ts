@@ -53,7 +53,7 @@ function toScore(raw: { value: number | null; confidence: number }): SkillScore 
 // ── Skill computations ───────────────────────────────────────────────────────
 
 /**
- * CONCIENCIA FONOLÓGICA
+ * PHONOLOGICAL AWARENESS
  * OG basis: phonological awareness — segmenting and blending syllables.
  * Sources: Game 1 (choose correct syllable) + Game 2 (arrange syllables).
  * Both games test syllable manipulation; accuracy reflects answer quality.
@@ -78,7 +78,7 @@ function phonologicalAwareness(g1: GameProgress, g2: GameProgress): SkillScore {
 }
 
 /**
- * DISCRIMINACIÓN VISUAL
+ * VISUAL DISCRIMINATION
  * OG basis: visual processing of graphemes — distinguishing mirror/rotational
  * letter pairs that are the primary source of reading confusion in dyslexia.
  * Source: Game 4 only.
@@ -96,7 +96,7 @@ function visualDiscrimination(g4: GameProgress): SkillScore {
 }
 
 /**
- * MEMORIA SECUENCIAL
+ * SEQUENTIAL MEMORY
  * OG basis: phonological working memory — holding and ordering sound sequences.
  * Source: Game 2 (explicit syllable ordering task).
  * Uses precision (stars) rather than accuracy because stars penalise extra
@@ -112,7 +112,7 @@ function sequentialMemory(g2: GameProgress): SkillScore {
 }
 
 /**
- * PROCESAMIENTO AUDITIVO
+ * AUDITORY PROCESSING
  * OG basis: auditory decoding — using sound cues to map phonemes to graphemes.
  * Source: Game 1 (has audio for each word; success requires listening to
  * the spoken word and identifying the matching syllable).
@@ -128,7 +128,7 @@ function auditoryProcessing(g1: GameProgress): SkillScore {
 }
 
 /**
- * VELOCIDAD DE RESPUESTA
+ * PROCESSING SPEED
  * OG basis: automaticity — fluent, low-effort processing across all skill areas.
  * Source: stars across all levels of all games.
  * Stars are the best single proxy for automaticity: 3 stars means the child

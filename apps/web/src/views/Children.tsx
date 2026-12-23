@@ -30,9 +30,9 @@ const jumbotronProps = {
 // ── Form schema ────────────────────────────────────────────────────────────────
 
 const childSchema = z.object({
-  nombre: z.string().min(1, 'Requerido').max(40),
-  apellido: z.string().min(1, 'Requerido').max(40),
-  edad: z.preprocess(
+  firstName: z.string().min(1, 'Requerido').max(40),
+  lastName: z.string().min(1, 'Requerido').max(40),
+  age: z.preprocess(
     (v) => (v === '' || v === undefined ? undefined : Number(v)),
     z
       .number({ invalid_type_error: 'Debe ser un número' })
@@ -62,17 +62,17 @@ function ChildFormModal({ initial, onSave, onClose }: ChildFormModalProps) {
   } = useForm<ChildFormValues>({
     resolver: zodResolver(childSchema),
     defaultValues: {
-      nombre: initial?.nombre ?? '',
-      apellido: initial?.apellido ?? '',
-      edad: initial?.edad,
+      firstName: initial?.firstName ?? '',
+      lastName: initial?.lastName ?? '',
+      age: initial?.age,
     },
   })
 
   useEffect(() => {
     reset({
-      nombre: initial?.nombre ?? '',
-      apellido: initial?.apellido ?? '',
-      edad: initial?.edad,
+      firstName: initial?.firstName ?? '',
+      lastName: initial?.lastName ?? '',
+      age: initial?.age,
     })
   }, [initial, reset])
 
@@ -86,51 +86,51 @@ function ChildFormModal({ initial, onSave, onClose }: ChildFormModalProps) {
         <form onSubmit={handleSubmit(onSave)} noValidate>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <div className="child-modal__field">
-              <label className="child-modal__label" htmlFor="child-nombre">
+              <label className="child-modal__label" htmlFor="child-first-name">
                 Nombre
               </label>
               <input
-                id="child-nombre"
-                className={`child-modal__input${errors.nombre ? ' child-modal__input--error' : ''}`}
+                id="child-first-name"
+                className={`child-modal__input${errors.firstName ? ' child-modal__input--error' : ''}`}
                 placeholder="Ej: María"
-                {...register('nombre')}
+                {...register('firstName')}
               />
-              {errors.nombre ? (
-                <span className="child-modal__error">{errors.nombre.message}</span>
+              {errors.firstName ? (
+                <span className="child-modal__error">{errors.firstName.message}</span>
               ) : null}
             </div>
 
             <div className="child-modal__field">
-              <label className="child-modal__label" htmlFor="child-apellido">
+              <label className="child-modal__label" htmlFor="child-last-name">
                 Apellido
               </label>
               <input
-                id="child-apellido"
-                className={`child-modal__input${errors.apellido ? ' child-modal__input--error' : ''}`}
+                id="child-last-name"
+                className={`child-modal__input${errors.lastName ? ' child-modal__input--error' : ''}`}
                 placeholder="Ej: González"
-                {...register('apellido')}
+                {...register('lastName')}
               />
-              {errors.apellido ? (
-                <span className="child-modal__error">{errors.apellido.message}</span>
+              {errors.lastName ? (
+                <span className="child-modal__error">{errors.lastName.message}</span>
               ) : null}
             </div>
 
             <div className="child-modal__field">
-              <label className="child-modal__label" htmlFor="child-edad">
+              <label className="child-modal__label" htmlFor="child-age">
                 Edad{' '}
                 <span style={{ fontWeight: 400, color: '#94a3b8' }}>(opcional)</span>
               </label>
               <input
-                id="child-edad"
+                id="child-age"
                 type="number"
                 min={1}
                 max={18}
-                className={`child-modal__input${errors.edad ? ' child-modal__input--error' : ''}`}
+                className={`child-modal__input${errors.age ? ' child-modal__input--error' : ''}`}
                 placeholder="Ej: 8"
-                {...register('edad')}
+                {...register('age')}
               />
-              {errors.edad ? (
-                <span className="child-modal__error">{errors.edad.message}</span>
+              {errors.age ? (
+                <span className="child-modal__error">{errors.age.message}</span>
               ) : null}
             </div>
 
@@ -165,8 +165,8 @@ interface ChildCardProps {
 
 function ChildCard({ child, colorIndex, onPlay, onEdit, onDelete }: ChildCardProps) {
   const avatarColor = AVATAR_COLORS[colorIndex % AVATAR_COLORS.length]
-  const initial = child.nombre.charAt(0).toUpperCase()
-  const fullName = `${child.nombre} ${child.apellido}`.trim()
+  const initial = child.firstName.charAt(0).toUpperCase()
+  const fullName = `${child.firstName} ${child.lastName}`.trim()
 
   return (
     <div className="child-card">
@@ -176,8 +176,8 @@ function ChildCard({ child, colorIndex, onPlay, onEdit, onDelete }: ChildCardPro
 
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.15rem' }}>
         <span className="child-name">{fullName}</span>
-        {child.edad !== undefined ? (
-          <span className="child-age">{child.edad} años</span>
+        {child.age !== undefined ? (
+          <span className="child-age">{child.age} años</span>
         ) : null}
       </div>
 
@@ -266,7 +266,7 @@ export default function Children() {
     async (child: Child) => {
       const result = await Swal.fire({
         title: '¿Eliminar?',
-        text: `¿Deseas eliminar a ${child.nombre} ${child.apellido}?`,
+        text: `¿Deseas eliminar a ${child.firstName} ${child.lastName}?`,
         icon: 'warning',
         showCancelButton: true,
         confirmButtonText: 'Sí, eliminar',

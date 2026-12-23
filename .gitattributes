@@ -1,0 +1,8 @@
+# Store and check out text files with LF on every OS, so Windows checkouts
+# match CI (Linux) and diffs never show line-ending-only changes.
+* text=auto eol=lf
+
+# Binary assets: never touch their bytes
+*.mp3 binary
+*.png binary
+*.ico binary

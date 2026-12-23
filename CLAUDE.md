@@ -2,11 +2,13 @@
 
 Web app for dyslexia support in children. Supervisors (parents/teachers) register child profiles and children play educational games. Game results feed a skill engine that computes an Orton-Gillingham skill profile per child.
 
-## Current state (as of 2026-08-19)
+## Current state (as of 2026-12-07)
 
 - Frontend: complete and working (React + Vite + TypeScript)
 - Backend: **not yet built** — all data lives in localStorage via Zustand stores.
-  The user is building it himself in NestJS + Prisma (see `docs/backend.md`)
+  Planned for roadmap Phase 3 in NestJS + Prisma (see `docs/backend.md`); an early
+  auth spike is kept on the `archive/api-auth-spike` branch for reference
+- Next release: `v0.1.0` Public Guest Release (see `docs/product/`)
 - Auth: form exists but API calls not wired (sets a dummy user; demo mode bypasses login)
 - Game 3: UI placeholder only — the game is planned as a letter-drawing activity
 
@@ -16,7 +18,7 @@ Web app for dyslexia support in children. Supervisors (parents/teachers) registe
 apps/web/          — the Vite React app (@dislexia/web)
 packages/shared/   — platform-neutral TypeScript (@dislexia/shared):
                      game level data + logic, skills engine, Zod API contracts
-apps/api/          — (future) NestJS backend, built by the user
+apps/api/          — (future, Phase 3) NestJS backend
 apps/mobile/       — (future) mobile app
 ```
 
@@ -41,14 +43,14 @@ Login → /children (select or create child) → /games (hub) → /gameN/level/:
 - Game and profile routes require a selected child (`<ProtectedRoute requireChild>`);
   progress is never recorded without one
 - Skills are computed **pure client-side** in `packages/shared/src/skills/engine.ts` — no backend dependency (the backend will reuse the same engine)
-- All UI text is in **Spanish**
+- All UI text is in **Spanish**; all code (identifiers, comments, docs) is in **English**
 
 ## Stores (Zustand + localStorage)
 
 | Store | Key | What it holds |
 |-------|-----|---------------|
 | `authStore` | `dislexia-auth:v1` | Logged-in supervisor + selectedChild |
-| `childrenStore` | `dislexia-children:v1` | Children array keyed by userId |
+| `childrenStore` | `dislexia-children:v2` | Children array keyed by userId |
 | `game1ProgressStore` | `dislexia-game1-progress` | byChild progress |
 | `game2ProgressStore` | `dislexia-game2-progress` | byChild progress |
 | `game4ProgressStore` | `dislexia-game4-progress` | byChild progress |
@@ -85,6 +87,8 @@ The three game progress stores are instances of `createGameProgressStore()`
 
 ## Docs index
 
+- `docs/product/mvp.md` — product definition, release plan (v0.1 guest, v1.0 accounts)
+- `docs/product/roadmap.md` — phased roadmap with the concepts each phase teaches
 - `docs/methodology.md` — Orton-Gillingham basis, game design rationale
 - `docs/skills.md` — exact scoring formulas with worked examples
 - `docs/backend.md` — NestJS backend plan, data model, API contract
@@ -97,6 +101,12 @@ pnpm workspaces · Vite 8 · React 18 · TypeScript · React Router v7 · Zustan
 
 ## Collaboration model
 
-Claude does all frontend work (web + future mobile). The user builds the backend
-(NestJS + Prisma) and CI/CD himself as a learning project — Claude mentors and
-reviews backend code but does not write it.
+This is a learning project for **system design, CI/CD, automation, enterprise
+product process and AI-agent tooling** — not for hand-coding. Claude implements
+everything (frontend, backend, CI/CD, infra). The user is the tech lead and
+product owner: he approves plans and decisions and reviews every change.
+
+- Before each step: explain the concept, the options and the trade-offs, then wait
+  for agreement. Never make large unexplained changes.
+- Record architecture decisions as ADRs; after building, walk the user through the diff.
+- Evolve the product incrementally: MVP first, then iterative upgrades.

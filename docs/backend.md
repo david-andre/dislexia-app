@@ -60,9 +60,9 @@ class User {
 @Entity()
 class Child {
   @PrimaryGeneratedColumn('uuid') id: string
-  @Column() nombre: string
-  @Column({ nullable: true }) apellido: string
-  @Column({ nullable: true }) edad: number
+  @Column() firstName: string
+  @Column({ nullable: true }) lastName: string
+  @Column({ nullable: true }) age: number
   @ManyToOne(() => User, (u) => u.children) user: User
   @CreateDateColumn() createdAt: Date
   @OneToMany(() => GameResult, (r) => r.child) results: GameResult[]
@@ -112,8 +112,8 @@ All endpoints require auth. Children are scoped to the logged-in supervisor.
 | Method | Path | Body | Response |
 |--------|------|------|----------|
 | GET | `/` | — | `Child[]` |
-| POST | `/` | `{ nombre, apellido?, edad? }` | `Child` |
-| PUT | `/:id` | `{ nombre, apellido?, edad? }` | `Child` |
+| POST | `/` | `{ firstName, lastName?, age? }` | `Child` |
+| PUT | `/:id` | `{ firstName, lastName?, age? }` | `Child` |
 | DELETE | `/:id` | — | `204 No Content` |
 
 ### Game Results — `/api/results`
